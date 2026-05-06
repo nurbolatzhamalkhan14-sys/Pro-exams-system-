@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Добро пожаловать - Pro Exam System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+
+        /* New Hero Section */
+        .hero-section {
+            padding: 8rem 0;
+            background: linear-gradient(135deg, #060607, #6f42c1);
+            color: white;
+        }
+        .hero-section h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+        }
+        .hero-section p {
+            font-size: 1.25rem;
+            opacity: 0.9;
+        }
+        .hero-section .btn {
+            font-size: 1.1rem;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            border-radius: 50px; /* Pill-shaped buttons */
+            transition: all 0.2s ease;
+        }
+        .hero-section .btn-light {
+            color: #000000;
+        }
+        .hero-section .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        /* Feature Cards */
+        .feature-icon {
+            font-size: 3rem;
+            color: #000000;
+        }
+        .feature-card {
+            border: 0;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            transition: all 0.2s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+
+        .footer {
+            background-color: #343a40;
+            color: #adb5bd;
+            padding: 2rem 0;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar is included as usual -->
+<div th:replace="~{fragments :: navbar}"></div>
+
+<!-- --- NEW HERO SECTION --- -->
+<div class="hero-section text-center">
+    <div class="container">
+        <h1 class="display-4">Добро пожаловать в Pro Exam System</h1>
+        <p class="lead mb-4">Ваш идеальный инструмент для проведения онлайн-экзаменов.
+            <br>Тестируйте свои знания, просматривайте результаты и управляйте экзаменами с легкостью.
+            <br>   Безопасно, надежно и просто в использовании.</p>
+        </p>
+        <!--
+          Эти кнопки предназначены только для ГОСТЕЙ.
+Авторизованные пользователи будут перенаправлены контроллером в личный кабинет.
+        -->
+        <div>
+            <a th:href="@{/login}" class="btn btn-light btn-lg m-2">
+                <i class="bi bi-box-arrow-in-right me-2"></i>Войти
+            </a>
+            <a th:href="@{/register}" class="btn btn-outline-light btn-lg m-2">
+                <i class="bi bi-person-plus-fill me-2"></i>Создать аккаунт
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- --- NEW FEATURES SECTION --- -->
+<div class="container mt-5 py-5">
+    <div class="row text-center g-4">
+
+        <!-- Feature Card 1: For Students -->
+        <div class="col-md-4">
+            <div class="card feature-card h-100">
+                <div class="card-body p-5">
+                    <div class="feature-icon mb-3">
+                        <i class="bi bi-person-check-fill"></i>
+                    </div>
+                    <h4 class="card-title">Для студентов</h4>
+                    <p class="card-text">Сдавайте экзамены в ограниченное время, получайте мгновенные результаты и просматривайте свои ответы. Отслеживайте свой прогресс с помощью нашей панели управления и диаграмм.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feature Card 2: For Admins -->
+        <div class="col-md-4">
+            <div class="card feature-card h-100">
+                <div class="card-body p-5">
+                    <div class="feature-icon mb-3">
+                        <i class="bi bi-person-workspace"></i>
+                    </div>
+                    <h4 class="card-title">Для учителей</h4>
+                    <p class="card-text">Создавайте, редактируйте и управляйте своими экзаменами. Добавляйте вопросы, управляйте аккаунтами студентов и просматривайте подробную аналитику для каждого теста.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feature Card 3: Secure & Reliable -->
+        <div class="col-md-4">
+            <div class="card feature-card h-100">
+                <div class="card-body p-5">
+                    <div class="feature-icon mb-3">
+                        <i class="bi bi-shield-lock-fill"></i>
+                    </div>
+                    <h4 class="card-title">Безопасно и надежно</h4>
+                    <p class="card-text">Ваши данные защищены, и ваш прогресс сохранен. Наша система имеет надежный автоматический таймер сдачи, чтобы вы никогда не потеряли свою работу.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
